@@ -640,11 +640,17 @@ let balloonGameFinished = false;
 
 function showBalloonGame() {
 
-    // Hide cake
-    document.getElementById("cakeSection").style.display = "none";
+   // Hide cake
+document.getElementById("cakeSection").style.display = "none";
 
-    // Show balloon game
-    document.getElementById("balloonScreen").style.display = "flex";
+// Show Balloon Game
+const balloonScreen = document.getElementById("balloonScreen");
+
+balloonScreen.hidden = false;
+balloonScreen.style.display = "flex";
+
+// Keep birthday website visible
+document.getElementById("birthdayWebsite").style.display = "block";
 
     balloonsPopped = 0;
     balloonGameFinished = false;
