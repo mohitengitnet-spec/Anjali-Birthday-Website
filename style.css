@@ -1292,12 +1292,27 @@ button[hidden] {
     background: #f8c9dd;
 }
 
-/* Blurred photo with pink overlay */
+/* =====================================
+   GLOBAL ROMANTIC PHOTO BACKGROUND
+===================================== */
 
-#countdownScreen::before {
+/* Shared background for every screen */
+
+body,
+#lockScreen,
+#countdownScreen,
+#dateScreen,
+#heartGameScreen {
+    background: transparent;
+}
+
+/* Fixed background photo */
+
+body::before {
     content: "";
-    position: absolute;
-    inset: -20px;
+
+    position: fixed;
+    inset: -25px;
 
     background:
         linear-gradient(
@@ -1312,13 +1327,28 @@ button[hidden] {
     pointer-events: none;
 }
 
-/* Keep countdown card clear */
+/* Keep all screens transparent */
 
-.countdown-card {
-    position: relative;
-    z-index: 1;
+#lockScreen,
+#countdownScreen,
+#dateScreen,
+#heartGameScreen {
+    background: transparent;
+}
 
+/* Keep cards readable */
+
+.iphone-lock,
+.countdown-card,
+.date-card,
+.heart-game-card {
     background: rgba(255, 240, 247, 0.75);
 
     backdrop-filter: blur(8px);
+}
+
+/* Birthday gift, cake and memories */
+
+#birthdayWebsite {
+    background: transparent;
 }
