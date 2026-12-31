@@ -1,0 +1,1286 @@
+/* =====================================
+   GENERAL WEBSITE STYLING
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        135deg,
+        #ffe0eb,
+        #fff0f5,
+        #f8d5e5
+    );
+
+    font-family: Georgia, serif;
+    text-align: center;
+}
+
+.container {
+    padding: 40px 25px;
+    max-width: 700px;
+    width: 95%;
+}
+
+.subtitle {
+    color: #b65d7c;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    color: #b34470;
+    font-size: clamp(40px, 9vw, 65px);
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: #d16b91;
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+.message {
+    color: #76505f;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+button {
+    background: #c85d83;
+    color: white;
+    border: none;
+    padding: 16px 30px;
+    border-radius: 35px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 10px;
+}
+
+button:hover {
+    background: #a93e68;
+    transform: scale(1.05);
+}
+
+button[hidden] {
+    display: none;
+}
+
+#surprise {
+    margin-top: 25px;
+    margin-bottom: 15px;
+    color: #b34470;
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+
+/* =====================================
+   FLOATING HEARTS
+===================================== */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #e75480;
+    font-size: 20px;
+    pointer-events: none;
+    animation: floatHeart 6s linear forwards;
+    z-index: 10;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+
+/* =====================================
+   GIFT BOX
+===================================== */
+
+.gift-container {
+    margin-top: 35px;
+}
+
+.gift {
+    position: relative;
+    width: 160px;
+    height: 150px;
+    margin: 0 auto 35px;
+    cursor: pointer;
+}
+
+.gift-box {
+    position: absolute;
+    bottom: 0;
+    width: 160px;
+    height: 100px;
+    background: #d85d87;
+    border-radius: 8px;
+    box-shadow: 0 10px 20px #b3447044;
+}
+
+.gift-ribbon {
+    position: absolute;
+    left: 65px;
+    width: 30px;
+    height: 100%;
+    background: #ffe2a9;
+}
+
+.gift-lid {
+    position: absolute;
+    top: 35px;
+    left: -10px;
+    width: 180px;
+    height: 30px;
+    background: #f19ab6;
+    border-radius: 7px;
+    z-index: 2;
+    transition: transform 0.8s ease;
+}
+
+.gift-heart {
+    position: absolute;
+
+    top: 30px;
+    left: 55px;
+
+    font-size: 45px;
+
+    opacity: 0;
+
+    z-index: 10;
+
+    transform: translateY(0) scale(0.5);
+
+    transform-origin: center;
+
+    pointer-events: none;
+}
+
+.gift.open .gift-lid {
+    transform: translate(-25px, -65px) rotate(-25deg);
+}
+
+.gift.open .gift-heart {
+
+    opacity: 1;
+
+    animation:
+        heartRise 1s ease-out forwards,
+        heartPump 0.6s ease-in-out 1s 4;
+
+}
+
+
+/* =====================================
+   BIRTHDAY CAKE SECTION
+===================================== */
+
+.cake-section {
+    display: none;
+    margin-top: 40px;
+    padding: 40px 10px;
+    animation: cakeAppear 1s ease;
+}
+
+@keyframes cakeAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cake-section h2 {
+    color: #b34470;
+    font-size: 35px;
+    margin: 20px 0;
+}
+
+.cake-message {
+    color: #76505f;
+    margin-bottom: 70px;
+}
+
+
+/* =====================================
+   CAKE STRUCTURE
+===================================== */
+
+.cake {
+    position: relative;
+    width: 220px;
+    height: 170px;
+    margin: auto;
+}
+
+.cake-body {
+    position: absolute;
+    bottom: 0;
+    width: 220px;
+    height: 100px;
+
+    background: linear-gradient(
+        #f6b5c9,
+        #e77f9f
+    );
+
+    border-radius: 12px 12px 25px 25px;
+    box-shadow: 0 12px 20px #b3447033;
+}
+
+.cake-top {
+    position: absolute;
+    top: 65px;
+    width: 220px;
+    height: 35px;
+    border-radius: 50%;
+    background: #fff0f4;
+    z-index: 2;
+}
+
+
+/* =====================================
+   CANDLES
+===================================== */
+
+.candles {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    z-index: 3;
+}
+
+.candle {
+    width: 12px;
+    height: 55px;
+
+    background: repeating-linear-gradient(
+        45deg,
+        #ffffff,
+        #ffffff 5px,
+        #e88ca9 5px,
+        #e88ca9 10px
+    );
+
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.flame {
+    width: 16px;
+    height: 23px;
+    background: #ffb52e;
+    border-radius: 50% 50% 50% 0;
+
+    transform: rotate(-45deg);
+
+    position: relative;
+    top: -24px;
+    left: -2px;
+
+    box-shadow: 0 0 15px #ffb52e;
+    animation: flicker 0.5s infinite alternate;
+}
+
+@keyframes flicker {
+    from {
+        transform: rotate(-45deg) scale(1);
+    }
+
+    to {
+        transform: rotate(-40deg) scale(0.85);
+    }
+}
+
+.flame.out {
+    display: none;
+}
+
+#cakeResult {
+    color: #b34470;
+    font-size: 21px;
+    margin-top: 35px;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+
+/* =====================================
+   MEMORIES GALLERY SECTION
+===================================== */
+
+.memory-section {
+    display: none;
+    padding: 45px 10px;
+    animation: cakeAppear 1s ease;
+}
+
+.memory-message {
+    color: #76505f;
+    line-height: 1.8;
+    margin: 20px auto 35px;
+}
+
+
+/* =====================================
+   ROMANTIC SLIDESHOW FRAME
+===================================== */
+
+.slideshow {
+    position: relative;
+
+    background: linear-gradient(
+        145deg,
+        #ffd6e5,
+        #ffe8f0,
+        #f8c6d9
+    );
+
+    padding: 30px 20px;
+    border-radius: 25px;
+
+    border: 2px solid #f2a7c2;
+
+    box-shadow:
+        0 15px 35px rgba(179, 68, 112, 0.20),
+        inset 0 0 20px rgba(255, 255, 255, 0.5);
+
+    max-width: 550px;
+    margin: 30px auto;
+
+    overflow: hidden;
+}
+
+
+/* =====================================
+   PHOTO FRAME
+===================================== */
+
+.slideshow img {
+    display: block;
+
+    width: 100%;
+    max-width: 400px;
+    height: 450px;
+
+    object-fit: contain;
+
+    margin: 0 auto;
+
+    background: #fff5f8;
+
+    padding: 10px;
+
+    border: 5px solid white;
+    border-radius: 15px;
+
+    box-shadow:
+        0 10px 25px rgba(179, 68, 112, 0.25);
+
+    opacity: 1;
+    transform: scale(1);
+
+    transition:
+        opacity 0.35s ease,
+        transform 0.35s ease;
+}
+
+
+/* =====================================
+   PHOTO CHANGE ANIMATION
+   WORKS FOR NEXT AND PREVIOUS
+===================================== */
+
+/* Current photo disappears */
+
+.slideshow img.photo-fade-out {
+    opacity: 0;
+    transform: scale(0.92);
+}
+
+/* New photo appears */
+
+.slideshow img.photo-fade-in {
+    animation: photoFadeIn 0.5s ease both;
+}
+
+@keyframes photoFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* =====================================
+   PHOTO CAPTION
+===================================== */
+
+#slideCaption {
+    color: #b34470;
+    font-size: 21px;
+    margin-top: 25px;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+.slide-counter {
+    margin: 15px;
+    color: #76505f;
+    font-size: 17px;
+}
+
+
+/* =====================================
+   SLIDESHOW BUTTONS
+===================================== */
+
+.slide-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.slide-controls button {
+    background: linear-gradient(
+        135deg,
+        #d96b96,
+        #b34470
+    );
+
+    box-shadow:
+        0 5px 15px rgba(179, 68, 112, 0.25);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.slide-controls button:hover {
+    transform: translateY(-3px) scale(1.05);
+
+    box-shadow:
+        0 8px 20px rgba(179, 68, 112, 0.35);
+}
+
+
+/* =====================================
+   FINAL BIRTHDAY MESSAGE
+===================================== */
+
+.final-message {
+    display: none;
+
+    margin-top: 35px;
+    padding: 30px 25px;
+
+    background: linear-gradient(
+        135deg,
+        #fff0f5,
+        #ffdce9
+    );
+
+    border: 2px solid #f3b5cb;
+    border-radius: 20px;
+
+    box-shadow:
+        0 10px 30px rgba(179, 68, 112, 0.15);
+
+    animation: cakeAppear 1s ease;
+}
+
+.final-message p {
+    line-height: 2;
+    color: #76505f;
+    white-space: pre-line;
+}
+
+.final-message h2 {
+    color: #b34470;
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 35px 15px;
+    }
+
+    .cake-section {
+        padding: 30px 5px;
+    }
+
+    .memory-section {
+        padding: 30px 5px;
+    }
+
+    .slideshow {
+        padding: 20px 12px;
+        border-radius: 18px;
+    }
+
+    .slideshow img {
+        height: 350px;
+        padding: 8px;
+    }
+
+    #slideCaption {
+        font-size: 18px;
+    }
+
+    .slide-controls button {
+        padding: 13px 18px;
+        font-size: 14px;
+        margin: 6px;
+    }
+
+    .final-message {
+        padding: 20px 15px;
+    }
+}
+/* Birthday Website Hidden Initially */
+
+#birthdayWebsite {
+    display: none;
+}
+
+/* iPhone Lock Screen */
+
+#lockScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        145deg,
+        #ffe0eb,
+        #f8c9dd,
+        #e9a9c7
+    );
+
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* Glass Effect */
+
+.iphone-lock {
+    width: 100%;
+    max-width: 390px;
+
+    margin: auto;
+    padding: 30px 20px;
+
+    background: rgba(255, 255, 255, 0.3);
+
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 35px;
+
+    box-shadow: 0 20px 50px rgba(179, 68, 112, 0.15);
+}
+
+.lock-symbol {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.lock-subtitle {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #a93e68;
+    margin-bottom: 20px;
+}
+
+.iphone-lock h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.lock-message {
+    color: #76505f;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+/* Passcode Dots */
+
+.passcode-dots {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin: 25px 0;
+}
+
+.passcode-dots span {
+    width: 13px;
+    height: 13px;
+
+    border: 2px solid #b34470;
+    border-radius: 50%;
+
+    transition: 0.2s ease;
+}
+
+.passcode-dots span.filled {
+    background: #b34470;
+    transform: scale(1.15);
+}
+
+/* Numeric Keypad */
+
+.iphone-keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+
+    max-width: 280px;
+    margin: 20px auto;
+}
+
+.iphone-keypad button {
+    width: 70px;
+    height: 70px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.6);
+    color: #9e315d;
+
+    border: 1px solid rgba(255, 255, 255, 0.7);
+
+    font-size: 28px;
+    font-family: Arial, sans-serif;
+
+    margin: auto;
+    padding: 0;
+}
+
+.iphone-keypad button:active {
+    transform: scale(0.9);
+    background: #f3a6c3;
+}
+
+/* Feedback */
+
+#passcodeResult {
+    min-height: 20px;
+    color: #a93e68;
+    font-size: 14px;
+}
+
+.lock-hint {
+    font-size: 12px;
+    color: #9e4568;
+    margin-top: 15px;
+}
+
+/* Wrong Passcode Animation */
+
+.passcode-dots.shake {
+    animation: passcodeShake 0.4s ease;
+}
+
+@keyframes passcodeShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    50% { transform: translateX(10px); }
+    75% { transform: translateX(-6px); }
+}
+
+/* Unlock Animation */
+
+#lockScreen.unlocking {
+    animation: unlockFade 0.8s ease forwards;
+}
+
+@keyframes unlockFade {
+    to {
+        opacity: 0;
+        transform: scale(1.08);
+        visibility: hidden;
+    }
+}
+/* Heart rising from gift box */
+
+@keyframes heartRise {
+
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.5);
+    }
+
+    60% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(-95px) scale(1.4);
+    }
+
+}
+
+
+/* Heart pumping four times */
+
+@keyframes heartPump {
+
+    0%, 100% {
+        transform: translateY(-95px) scale(1.4);
+    }
+
+    30% {
+        transform: translateY(-95px) scale(1.8);
+    }
+
+    60% {
+        transform: translateY(-95px) scale(1.4);
+    }
+
+}
+/* =====================================
+   CUTE PINK BIRTHDAY COUNTDOWN
+===================================== */
+
+#countdownScreen {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        135deg,
+        #ffe0ec,
+        #ffd1e3,
+        #f8bcd3
+    );
+
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.countdown-card {
+    width: 100%;
+    max-width: 650px;
+
+    padding: 50px 30px;
+    margin: auto;
+
+    background: rgba(255, 255, 255, 0.55);
+
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 30px;
+
+    box-shadow: 0 20px 50px rgba(179, 68, 112, 0.18);
+
+    text-align: center;
+
+    animation: countdownAppear 0.8s ease;
+}
+
+.countdown-heart {
+    font-size: 55px;
+    margin-bottom: 20px;
+    animation: countdownHeartbeat 1.2s ease-in-out infinite;
+}
+
+.countdown-subtitle {
+    color: #b34470;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.countdown-card h1 {
+    color: #b34470;
+    font-size: clamp(35px, 7vw, 55px);
+    margin-bottom: 15px;
+}
+
+.countdown-card h2 {
+    color: #c85d83;
+    font-size: clamp(20px, 4vw, 28px);
+    margin-bottom: 20px;
+}
+
+.countdown-message {
+    color: #76505f;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.countdown-timer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.time-box {
+    padding: 20px 10px;
+
+    background: rgba(255, 255, 255, 0.75);
+
+    border: 2px solid #f2a7c2;
+    border-radius: 18px;
+
+    box-shadow: 0 8px 20px rgba(179, 68, 112, 0.12);
+}
+
+.time-box span {
+    display: block;
+
+    color: #b34470;
+    font-size: clamp(25px, 5vw, 40px);
+    font-weight: bold;
+}
+
+.time-box small {
+    display: block;
+    margin-top: 8px;
+
+    color: #a34d6e;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.countdown-note {
+    color: #b65d7c;
+    font-size: 14px;
+    font-style: italic;
+    margin-bottom: 25px;
+}
+
+#countdownNext {
+    background: linear-gradient(
+        135deg,
+        #e783a7,
+        #b34470
+    );
+
+    box-shadow: 0 8px 20px rgba(179, 68, 112, 0.25);
+}
+
+#countdownNext[hidden] {
+    display: none;
+}
+
+@keyframes countdownAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes countdownHeartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    35% {
+        transform: scale(1.2);
+    }
+
+    55% {
+        transform: scale(1);
+    }
+
+    75% {
+        transform: scale(1.12);
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .countdown-card {
+        padding: 35px 15px;
+    }
+
+    .countdown-timer {
+        gap: 8px;
+    }
+
+    .time-box {
+        padding: 15px 5px;
+    }
+
+    .time-box small {
+        font-size: 9px;
+        letter-spacing: 0;
+    }
+}
+/* =====================================
+   BIRTHDAY DATE GAME
+===================================== */
+
+#dateScreen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 8500;
+
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        135deg,
+        #ffe0eb,
+        #ffd1e3,
+        #f8bcd3
+    );
+
+    padding: 20px;
+    overflow: hidden;
+}
+
+.date-card {
+    width: 100%;
+    max-width: 600px;
+    padding: 45px 30px;
+
+    background: rgba(255, 255, 255, 0.55);
+
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 30px;
+
+    box-shadow: 0 20px 50px rgba(179, 68, 112, 0.18);
+
+    text-align: center;
+}
+
+.date-heart {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.date-card h2 {
+    color: #b34470;
+    font-size: clamp(24px, 5vw, 34px);
+    line-height: 1.4;
+}
+
+.date-message {
+    color: #76505f;
+    margin: 20px 0;
+}
+
+.date-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+
+    margin-top: 30px;
+    min-height: 70px;
+}
+
+#yesButton {
+    position: relative;
+    left: auto;
+    top: auto;
+    background: #e783a7;
+    z-index: 2;
+    transition: left 0.12s ease, top 0.12s ease;
+}
+
+#yesButton.running {
+    position: fixed;
+    z-index: 9000;
+    margin: 0;
+}
+
+#noButton {
+    position: relative;
+    background: #b34470;
+    z-index: 3;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.date-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-top: 30px;
+    min-height: 70px;
+}
+
+#dateResult[hidden] {
+    display: none;
+}
+
+#dateResult {
+    margin-top: 30px;
+    animation: cakeAppear 0.8s ease;
+}
+
+#heartGameScreen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 8500;
+
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        135deg,
+        #ffe0eb,
+        #ffd1e3,
+        #f8bcd3
+    );
+
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.heart-game-card {
+    width: 100%;
+    max-width: 650px;
+
+    padding: 40px 25px;
+    margin: auto;
+
+    background: rgba(255, 255, 255, 0.6);
+
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 30px;
+
+    box-shadow: 0 20px 50px rgba(179, 68, 112, 0.18);
+
+    text-align: center;
+}
+
+.heart-game-card h2 {
+    color: #b34470;
+    font-size: clamp(25px, 5vw, 35px);
+    margin-bottom: 20px;
+}
+
+.heart-game-message {
+    color: #76505f;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+#heartCounter {
+    color: #b34470;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.heart-play-area {
+    position: relative;
+    width: 100%;
+    height: 300px;
+
+    background: linear-gradient(
+        135deg,
+        #ffd6e5,
+        #fff0f5
+    );
+
+    border: 2px dashed #e783a7;
+    border-radius: 25px;
+
+    overflow: hidden;
+}
+
+#hiddenHeart {
+    position: absolute;
+    left: 40%;
+    top: 40%;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+
+    font-size: 35px;
+    padding: 5px;
+    margin: 0;
+
+    cursor: pointer;
+    transition: left 0.3s ease, top 0.3s ease;
+}
+
+/* Three Mystery Hearts */
+
+.three-hearts {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin: 35px 0;
+}
+
+.choice-heart {
+    font-size: 55px;
+    background: rgba(255, 255, 255, 0.6);
+    border: 2px solid #f2a7c2;
+    border-radius: 25px;
+
+    padding: 20px;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+
+    animation: heartFloat 2s ease-in-out infinite;
+}
+
+.choice-heart:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+.choice-heart:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+.choice-heart:hover {
+    transform: scale(1.2);
+    background: #ffd6e5;
+}
+
+@keyframes heartFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+#heartChoiceResult {
+    margin-top: 25px;
+    animation: cakeAppear 0.8s ease;
+}
+
+#heartChoiceResult[hidden] {
+    display: none;
+}
+
+#heartAnswer {
+    color: #b34470;
+    font-size: 27px;
+}
+
+.heart-surprise {
+    color: #76505f;
+    font-size: 20px;
+    margin: 25px 0;
+    line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+    .three-hearts {
+        gap: 10px;
+    }
+
+    .choice-heart {
+        font-size: 35px;
+        padding: 12px;
+    }
+}
+/* Keep Heart Game hidden until JavaScript opens it */
+
+#heartGameScreen[hidden] {
+    display: none !important;
+}
+/* Floating Music Button */
+
+#musicToggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+
+    width: 50px;
+    height: 50px;
+
+    padding: 0;
+    margin: 0;
+
+    border-radius: 50%;
+
+    background: #c85d83;
+    color: white;
+
+    font-size: 22px;
+
+    z-index: 10000;
+
+    box-shadow: 0 5px 15px rgba(179, 68, 112, 0.3);
+}
+
+#musicToggle:hover {
+    transform: scale(1.1);
+}

@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Birthday Anjali ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Background Birthday Music -->
+
+<audio id="birthdayMusic" loop preload="auto">
+    <source src="Music/Happy Birthday.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicToggle" type="button" onclick="toggleBirthdayMusic()">
+    🔊
+</button>
+
+    <!-- Secret Passcode Screen -->
+
+<!-- iPhone Style Passcode Screen -->
+
+<div class="lock-screen" id="lockScreen">
+
+    <div class="iphone-lock">
+
+        <div class="lock-symbol">🔒</div>
+
+        <p class="lock-subtitle">
+            A LITTLE SECRET JUST FOR YOU
+        </p>
+
+        <h1>Hey Anjali! ❤️</h1>
+
+        <p class="lock-message">
+            A beautiful surprise is waiting for you.
+            Enter your secret code to unlock it 💕
+        </p>
+
+        <div class="passcode-dots" id="passcodeDots">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <p id="passcodeResult"></p>
+
+        <div class="iphone-keypad">
+
+            <button onclick="enterDigit('1')">1</button>
+            <button onclick="enterDigit('2')">2</button>
+            <button onclick="enterDigit('3')">3</button>
+
+            <button onclick="enterDigit('4')">4</button>
+            <button onclick="enterDigit('5')">5</button>
+            <button onclick="enterDigit('6')">6</button>
+
+            <button onclick="enterDigit('7')">7</button>
+            <button onclick="enterDigit('8')">8</button>
+            <button onclick="enterDigit('9')">9</button>
+
+            <div></div>
+
+            <button onclick="enterDigit('0')">0</button>
+
+            <button onclick="deleteDigit()">⌫</button>
+
+        </div>
+
+        <p class="lock-hint">
+            Only you hold the key to this surprise 💖
+        </p>
+
+    </div>
+
+</div>
+
+<!-- Cute Birthday Countdown Screen -->
+
+<div class="countdown-screen" id="countdownScreen">
+
+    <div class="countdown-card">
+
+        <div class="countdown-heart">💖</div>
+
+        <p class="countdown-subtitle">
+            SOMETHING MAGICAL IS COMING
+        </p>
+
+        <h1>Hey Anjali! 💕</h1>
+
+        <h2>Counting Down to Your Special Surprise 🎂</h2>
+
+        <p class="countdown-message">
+            Just a little more patience, beautiful!
+            Something special is waiting for you. ✨
+        </p>
+
+        <div class="countdown-timer">
+
+            <div class="time-box">
+                <span id="countdownDays">00</span>
+                <small>DAYS</small>
+            </div>
+
+            <div class="time-box">
+                <span id="countdownHours">00</span>
+                <small>HOURS</small>
+            </div>
+
+            <div class="time-box">
+                <span id="countdownMinutes">00</span>
+                <small>MINUTES</small>
+            </div>
+
+            <div class="time-box">
+                <span id="countdownSeconds">30</span>
+                <small>SECONDS</small>
+            </div>
+
+        </div>
+
+        <p class="countdown-note">
+            Every second brings you closer to your surprise 💗
+        </p>
+
+        <button
+            id="countdownNext"
+            onclick="openBirthdayWebsite()"
+            hidden
+        >
+            Open Your Birthday Surprise 🎁
+        </button>
+
+    </div>
+
+</div>
+<!-- Birthday Date Question -->
+
+<div class="date-screen" id="dateScreen">
+
+    <div class="date-card">
+
+        <div class="date-heart">💖</div>
+
+        <p class="subtitle">ONE LITTLE QUESTION</p>
+
+        <h2>Would you go on a birthday celebration date with me? 🥹❤️</h2>
+
+        <p class="date-message">
+            Choose your answer carefully! 😏💕
+        </p>
+
+        <div class="date-buttons" id="dateButtons">
+
+            <button id="yesButton" type="button">
+                Yes 💚
+            </button>
+
+            <button
+                id="noButton"
+                type="button"
+                onclick="answerNo()"
+            >
+                No 💗
+            </button>
+
+        </div>
+
+        <div id="dateResult" hidden>
+
+            <h2>Don't worry, I'll still go on that date! 🥹❤️</h2>
+
+            <button onclick="continueToGift()">
+                Continue to Birthday Surprise 🎁
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- Hidden Heart Game -->
+
+<!-- Three Mystery Hearts Game -->
+
+<div class="heart-game-screen" id="heartGameScreen" hidden>
+
+    <div class="heart-game-card">
+
+        <p class="subtitle">A LITTLE LOVE TEST 💖</p>
+
+        <h2>Choose the Right Heart ❤️</h2>
+
+        <p class="heart-game-message">
+            Anjali, one of these hearts knows
+            how much you love me! 🥹💕
+            <br><br>
+            Can you find the right one?
+        </p>
+
+        <div class="three-hearts" id="threeHearts">
+
+            <button class="choice-heart" onclick="chooseHeart(0)">
+                💗
+            </button>
+
+            <button class="choice-heart" onclick="chooseHeart(1)">
+                💖
+            </button>
+
+            <button class="choice-heart" onclick="chooseHeart(2)">
+                💕
+            </button>
+
+        </div>
+
+        <div id="heartChoiceResult" hidden>
+
+            <h2 id="heartAnswer"></h2>
+
+            <p class="heart-surprise">
+                It's okay, I know you love me a lot! 🥹❤️
+            </p>
+
+            <button onclick="continueFromHeartGame()">
+                Continue to Birthday Gift 🎁
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <div class="container" id="birthdayWebsite">
+
+        <!-- Welcome Section -->
+
+        <div class="intro">
+
+            <p class="subtitle">A LITTLE SURPRISE FOR YOU</p>
+
+            <h1>Happy Birthday</h1>
+
+            <h2>Anjali Pandey ❤️</h2>
+
+            <p class="message">
+                Today is all about you.
+                I have created something special
+                just to make you smile.
+            </p>
+
+        </div>
+
+
+        <!-- Gift Section -->
+
+        <div class="gift-container" id="giftContainer">
+
+            <div class="gift" id="gift">
+
+                <div class="gift-lid"></div>
+
+                <div class="gift-box">
+                    <div class="gift-ribbon"></div>
+                </div>
+
+                <div class="gift-heart">💖</div>
+
+            </div>
+
+            <button onclick="openGift()">
+                Open Your Gift 🎁
+            </button>
+
+            <p id="surprise"></p>
+
+            <button id="cakeNext" onclick="showCake()" hidden>
+                Continue to Birthday Cake 🎂
+            </button>
+
+        </div>
+
+
+        <!-- Birthday Cake Section -->
+
+        <div class="cake-section" id="cakeSection">
+
+            <p class="subtitle">MAKE A WISH, ANJALI</p>
+
+            <h2>It's Cake Time! 🎂</h2>
+
+            <p class="cake-message">
+                Close your eyes and make a beautiful wish.
+            </p>
+
+            <div class="cake">
+
+                <div class="candles">
+
+                    <div class="candle" onclick="blowCandle(this)">
+                        <div class="flame"></div>
+                    </div>
+
+                    <div class="candle" onclick="blowCandle(this)">
+                        <div class="flame"></div>
+                    </div>
+
+                    <div class="candle" onclick="blowCandle(this)">
+                        <div class="flame"></div>
+                    </div>
+
+                </div>
+
+                <div class="cake-top"></div>
+
+                <div class="cake-body"></div>
+
+            </div>
+
+            <p id="cakeResult"></p>
+
+            <!-- Gallery Button -->
+
+            <button id="galleryNext" onclick="showGallery()" hidden>
+                See Our Beautiful Memories ❤️
+            </button>
+
+        </div>
+
+
+        <!-- Memories Gallery Section -->
+
+        <div class="memory-section" id="memorySection">
+
+            <p class="subtitle">OUR LITTLE WORLD</p>
+
+            <h2>Our Beautiful Memories ❤️</h2>
+
+            <p class="memory-message">
+                Every picture holds a memory,
+                and every memory reminds me how special you are.
+            </p>
+
+
+            <!-- Photo Slideshow -->
+
+            <div class="slideshow">
+
+                <img
+                    id="slideImage" 
+                    src="photo1.jpg"
+                    alt="Birthday Surprise"
+                >
+
+                <p id="slideCaption">
+                    Our Special Moment ❤️
+                </p>
+
+                <div class="slide-controls">
+
+                    <button onclick="previousSlide()">
+                        ❮ Previous
+                    </button>
+
+                    <button onclick="nextSlide()">
+                        Next ❯
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Slideshow Counter -->
+
+            <p class="slide-counter" id="slideCounter">
+                1 / 4
+            </p>
+
+
+            <!-- Final Surprise Button -->
+
+            <button id="finalButton" onclick="showFinalMessage()">
+                One Last Surprise ❤️
+            </button>
+
+
+            <!-- Final Birthday Message -->
+
+            <div class="final-message" id="finalMessage">
+
+                <h2>To My Special Anjali ❤️</h2>
+
+                <p>
+                    You make ordinary moments beautiful
+                    and every memory worth keeping.
+
+                    I hope your life is always filled with
+                    happiness, love, laughter and endless smiles.
+
+                    May all your dreams come true.
+
+                    Happy Birthday, Anjali! ❤️
+                </p>
+
+                <h2>Forever Special 💖</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
