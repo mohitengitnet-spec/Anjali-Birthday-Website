@@ -1304,7 +1304,7 @@ button[hidden] {
             rgba(255, 170, 200, 0.55),
             rgba(255, 190, 215, 0.65)
         ),
-        url("https://github.com/mohitengitnet-spec/Anjali-Birthday-Website/blob/main/backgrown_bg.jpg") center center / cover no-repeat;
+        url("backgrown_bg.jpg") center center / cover no-repeat;
 
     filter: blur(12px);
 
