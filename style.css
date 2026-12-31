@@ -1352,3 +1352,219 @@ body::before {
 #birthdayWebsite {
     background: transparent;
 }
+/* =====================================
+   BALLOON POP CHALLENGE
+===================================== */
+
+#balloonScreen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 8500;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    overflow-y: auto;
+
+    background: linear-gradient(
+        135deg,
+        #ffe0eb,
+        #ffd1e3,
+        #f8bcd3
+    );
+}
+
+.balloon-card {
+    width: 100%;
+    max-width: 750px;
+
+    padding: 30px 20px;
+    margin: auto;
+
+    background: rgba(255, 240, 247, 0.8);
+
+    border: 2px solid white;
+    border-radius: 30px;
+
+    box-shadow: 0 20px 50px #b3447033;
+
+    text-align: center;
+}
+
+.balloon-card h2 {
+    color: #b34470;
+    font-size: clamp(24px, 5vw, 36px);
+    margin-bottom: 20px;
+}
+
+.balloon-message {
+    color: #76505f;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+#balloonCounter {
+    color: #b34470;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* Balloon playground */
+
+.balloon-area {
+    position: relative;
+
+    width: 100%;
+    height: 380px;
+
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.25);
+
+    border: 2px dashed #e783a7;
+    border-radius: 25px;
+}
+
+/* Floating balloons */
+
+.pop-balloon {
+    position: absolute;
+
+    width: 65px;
+    height: 85px;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    background: transparent;
+
+    font-size: 55px;
+    cursor: pointer;
+
+    transform-origin: center bottom;
+
+    animation: balloonFloat 2.5s ease-in-out infinite;
+}
+
+.pop-balloon:hover {
+    background: transparent;
+}
+
+.pop-balloon:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.pop-balloon:nth-child(3) {
+    animation-delay: 0.8s;
+}
+
+.pop-balloon:nth-child(4) {
+    animation-delay: 1.2s;
+}
+
+.pop-balloon:nth-child(5) {
+    animation-delay: 1.6s;
+}
+
+/* Different balloon colors */
+
+.pop-balloon:nth-child(1) {
+    filter: hue-rotate(0deg);
+}
+
+.pop-balloon:nth-child(2) {
+    filter: hue-rotate(80deg);
+}
+
+.pop-balloon:nth-child(3) {
+    filter: hue-rotate(160deg);
+}
+
+.pop-balloon:nth-child(4) {
+    filter: hue-rotate(240deg);
+}
+
+.pop-balloon:nth-child(5) {
+    filter: hue-rotate(310deg);
+}
+
+@keyframes balloonFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -15px;
+    }
+}
+
+/* Balloon bursting */
+
+.pop-balloon.burst {
+    pointer-events: none;
+    animation: balloonBurst 0.3s ease forwards;
+}
+
+@keyframes balloonBurst {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    60% {
+        transform: scale(1.5);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+/* Final balloon */
+
+.pop-balloon.last-balloon {
+    cursor: not-allowed;
+    transition: left 0.15s ease, top 0.15s ease;
+}
+
+/* Final message */
+
+#balloonResult {
+    margin-top: 25px;
+    animation: cakeAppear 0.8s ease;
+}
+
+#balloonResult[hidden] {
+    display: none;
+}
+
+#balloonResult p {
+    color: #76505f;
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .balloon-card {
+        padding: 25px 12px;
+    }
+
+    .balloon-area {
+        height: 320px;
+    }
+
+    .pop-balloon {
+        width: 52px;
+        height: 70px;
+        font-size: 45px;
+    }
+}
