@@ -1568,3 +1568,14 @@ body::before {
         font-size: 45px;
     }
 }
+/* Balloon Game visibility fix */
+
+#balloonScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9500;
+}
+
+#balloonScreen[hidden] {
+    display: none !important;
+}
