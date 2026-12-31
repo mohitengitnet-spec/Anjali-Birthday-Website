@@ -629,3 +629,242 @@ function toggleBirthdayMusic() {
         button.textContent = "🔇";
     }
 }
+/* =====================================
+   BALLOON POP CHALLENGE
+===================================== */
+
+let balloonsPopped = 0;
+let balloonTimer = null;
+let balloonAudioContext = null;
+let balloonGameFinished = false;
+
+function showBalloonGame() {
+
+    // Hide cake
+    document.getElementById("cakeSection").style.display = "none";
+
+    // Show balloon game
+    document.getElementById("balloonScreen").style.display = "flex";
+
+    balloonsPopped = 0;
+    balloonGameFinished = false;
+
+    clearTimeout(balloonTimer);
+
+    document.getElementById("balloonCounter").textContent =
+        "Balloons Popped: 0 / 5";
+
+    document.getElementById("balloonMessage").textContent =
+        "Anjali, can you pop all five balloons? 🥹❤️";
+
+    document.getElementById("balloonResult").hidden = true;
+
+    const balloons = document.querySelectorAll(".pop-balloon");
+
+    balloons.forEach((balloon, index) => {
+
+        balloon.classList.remove("burst", "last-balloon");
+
+        balloon.style.display = "block";
+
+        balloon.onpointerenter = null;
+        balloon.onpointerdown = null;
+        balloon.onclick = null;
+
+        // Spread balloons across the play area
+        const positions = [
+            [8, 18],
+            [28, 55],
+            [48, 15],
+            [68, 55],
+            [82, 20]
+        ];
+
+        balloon.style.left = positions[index][0] + "%";
+        balloon.style.top = positions[index][1] + "%";
+
+        // All balloons are initially clickable
+        balloon.onclick = function() {
+            popBalloon(balloon);
+        };
+    });
+}
+
+
+/* Create balloon popping sound */
+
+function playBalloonPop() {
+
+    try {
+        const AudioContextClass =
+            window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioContextClass) return;
+
+        if (!balloonAudioContext) {
+            balloonAudioContext = new AudioContextClass();
+        }
+
+        const audio = balloonAudioContext;
+
+        if (audio.state === "suspended") {
+            audio.resume();
+        }
+
+        const duration = 0.16;
+
+        const buffer = audio.createBuffer(
+            1,
+            Math.floor(audio.sampleRate * duration),
+            audio.sampleRate
+        );
+
+        const data = buffer.getChannelData(0);
+
+        for (let i = 0; i < data.length; i++) {
+
+            const fade = Math.pow(1 - i / data.length, 4);
+
+            data[i] = (Math.random() * 2 - 1) * fade;
+        }
+
+        const source = audio.createBufferSource();
+        source.buffer = buffer;
+
+        const filter = audio.createBiquadFilter();
+        filter.type = "highpass";
+        filter.frequency.value = 450;
+
+        const volume = audio.createGain();
+        volume.gain.value = 0.35;
+
+        source.connect(filter);
+        filter.connect(volume);
+        volume.connect(audio.destination);
+
+        source.start();
+
+    } catch (error) {
+        console.log("Balloon sound unavailable:", error);
+    }
+}
+
+
+/* Pop selected balloon */
+
+function popBalloon(balloon) {
+
+    if (
+        balloonGameFinished ||
+        balloon.classList.contains("burst") ||
+        balloon.classList.contains("last-balloon")
+    ) {
+        return;
+    }
+
+    // Play popping sound
+    playBalloonPop();
+
+    // Burst animation
+    balloon.classList.add("burst");
+
+    balloonsPopped++;
+
+    document.getElementById("balloonCounter").textContent =
+        "Balloons Popped: " + balloonsPopped + " / 5";
+
+    setTimeout(() => {
+        balloon.style.display = "none";
+    }, 300);
+
+    // After four balloons, make the last one impossible to pop
+    if (balloonsPopped === 4) {
+
+        setTimeout(activateLastBalloon, 350);
+    }
+}
+
+
+/* Activate the unpoppable balloon */
+
+function activateLastBalloon() {
+
+    const remaining = [...document.querySelectorAll(".pop-balloon")]
+        .find(balloon => !balloon.classList.contains("burst"));
+
+    if (!remaining) return;
+
+    remaining.classList.add("last-balloon");
+
+    remaining.onclick = function(event) {
+        event.preventDefault();
+        moveLastBalloon(remaining);
+    };
+
+    remaining.onpointerenter = function() {
+        moveLastBalloon(remaining);
+    };
+
+    remaining.onpointerdown = function(event) {
+        event.preventDefault();
+        moveLastBalloon(remaining);
+    };
+
+    document.getElementById("balloonMessage").textContent =
+        "Only one left! Catch it if you can, Anjali! 😂🎈";
+
+    // Start 15-second challenge
+    balloonTimer = setTimeout(() => {
+
+        balloonGameFinished = true;
+
+        document.getElementById("balloonResult").hidden = false;
+
+        document.getElementById("balloonMessage").textContent =
+            "Okay okay, you tried your best! 😂❤️";
+
+        for (let i = 0; i < 20; i++) {
+            createHeart();
+        }
+
+    }, 15000);
+}
+
+
+/* Make last balloon run away */
+
+function moveLastBalloon(balloon) {
+
+    if (balloonGameFinished) return;
+
+    const area = document.getElementById("balloonArea");
+
+    const maxX = Math.max(
+        0,
+        area.clientWidth - balloon.offsetWidth - 10
+    );
+
+    const maxY = Math.max(
+        0,
+        area.clientHeight - balloon.offsetHeight - 10
+    );
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    balloon.style.left = randomX + "px";
+    balloon.style.top = randomY + "px";
+}
+
+
+/* Continue to Memories Gallery */
+
+function continueFromBalloons() {
+
+    clearTimeout(balloonTimer);
+
+    document.getElementById("balloonScreen")
+        .style.display = "none";
+
+    showGallery();
+}
