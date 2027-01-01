@@ -1009,3 +1009,58 @@ function blowNewCandle(flame) {
             "One more candle, Anjali! 🥹💖";
     }
 }
+/* =====================================
+   ANJALI'S BIRTHDAY CAKE CUTTING
+===================================== */
+
+let cakeAlreadyCut = false;
+
+function cutBirthdayCake() {
+
+    // Prevent cutting twice
+    if (cakeAlreadyCut) return;
+
+    const cake = document.getElementById("birthdayCake");
+    const button = document.getElementById("cutCakeButton");
+    const slice = document.getElementById("cakeSlice");
+    const result = document.getElementById("cakeResult");
+    const nextButton = document.getElementById("galleryNext");
+
+    // Check required elements
+    if (!cake || !button || !slice || !result || !nextButton) {
+        console.error("Cake cutting: Required HTML element is missing.");
+        return;
+    }
+
+    cakeAlreadyCut = true;
+
+    // Disable button
+    button.disabled = true;
+    button.textContent = "Cutting Your Cake... 🎂";
+
+    // Start cake cutting animation
+    cake.classList.add("cutting");
+
+    // Wait for knife animation
+    setTimeout(() => {
+
+        // Show cake slice
+        slice.hidden = false;
+
+        // Show birthday message
+        result.textContent =
+            "Here's the sweetest slice for the sweetest Anjali! 🍰❤️";
+
+        // Show Balloon Game button
+        nextButton.hidden = false;
+
+        // Hide cutting button
+        button.style.display = "none";
+
+        // Floating heart celebration
+        for (let i = 0; i < 25; i++) {
+            createHeart();
+        }
+
+    }, 2200);
+}
