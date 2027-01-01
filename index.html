@@ -301,29 +301,39 @@
                 Close your eyes and make a beautiful wish.
             </p>
 
-            <div class="cake">
+           <!-- Animated Birthday Cake -->
 
-                <div class="candles">
+<div class="birthday-cake" id="birthdayCake">
 
-                    <div class="candle" onclick="blowCandle(this)">
-                        <div class="flame"></div>
-                    </div>
+    <img
+        src="anjali-cake.png"
+        alt="Anjali's 23rd Birthday Cake"
+        class="cake-image"
+    >
 
-                    <div class="candle" onclick="blowCandle(this)">
-                        <div class="flame"></div>
-                    </div>
+    <!-- Flame on number 2 -->
 
-                    <div class="candle" onclick="blowCandle(this)">
-                        <div class="flame"></div>
-                    </div>
+    <button
+        class="cake-flame flame-one"
+        type="button"
+        onclick="blowNewCandle(this)"
+        aria-label="Blow out first candle"
+    >
+        🔥
+    </button>
 
-                </div>
+    <!-- Flame on number 3 -->
 
-                <div class="cake-top"></div>
+    <button
+        class="cake-flame flame-two"
+        type="button"
+        onclick="blowNewCandle(this)"
+        aria-label="Blow out second candle"
+    >
+        🔥
+    </button>
 
-                <div class="cake-body"></div>
-
-            </div>
+</div>
 
             <p id="cakeResult"></p>
 
