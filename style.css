@@ -1619,31 +1619,52 @@ body::before {
 
 /* Blurred pink background image */
 
+/* Blurred background for Balloon Game */
+
+#balloonScreen {
+    position: fixed;
+    isolation: isolate;
+    background: #f8c9dd;
+}
+
 #balloonScreen::before {
     content: "";
-
     position: absolute;
     inset: -25px;
 
-    background:
+    background-image:
         linear-gradient(
-            rgba(255, 170, 200, 0.55),
-            rgba(255, 190, 215, 0.65)
+            rgba(255, 170, 200, 0.45),
+            rgba(255, 190, 215, 0.55)
         ),
-        url("backgrown_bg-2000kb.jpg") center center / cover no-repeat;
+        url("backgrown_bg-2000kb.jpg");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
 
     filter: blur(12px);
 
-    z-index: -1;
+    z-index: 0;
     pointer-events: none;
 }
 
 /* Keep balloons and text above background */
 
-#balloonArea {
+#balloonScreen #balloonArea {
     z-index: 1;
 }
 
 #balloonScreen .balloon-card {
     z-index: 2;
+}
+/* Final balloon must escape quickly */
+
+#balloonScreen #balloonArea .pop-balloon.last-balloon {
+    transition:
+        left 0.12s ease-out !important,
+        top 0.12s ease-out !important;
+
+    cursor: not-allowed;
+    pointer-events: auto;
 }
