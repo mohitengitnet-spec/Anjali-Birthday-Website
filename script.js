@@ -974,3 +974,38 @@ document.addEventListener("pointermove", function(event) {
     }
 
 });
+/* New Birthday Cake Candle Functionality */
+
+let newCandlesBlown = 0;
+
+function blowNewCandle(flame) {
+
+    // Prevent counting same flame twice
+    if (flame.classList.contains("blown")) {
+        return;
+    }
+
+    // Blow out flame
+    flame.classList.add("blown");
+
+    newCandlesBlown++;
+
+    if (newCandlesBlown === 2) {
+
+        document.getElementById("cakeResult").textContent =
+            "Your wish is on its way, Anjali! ❤️✨";
+
+        // Show Balloon Game button
+        document.getElementById("galleryNext").hidden = false;
+
+        // Floating hearts
+        for (let i = 0; i < 25; i++) {
+            createHeart();
+        }
+
+    } else {
+
+        document.getElementById("cakeResult").textContent =
+            "One more candle, Anjali! 🥹💖";
+    }
+}
