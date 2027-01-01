@@ -1750,7 +1750,7 @@ body::before {
 @media (max-width: 600px) {
 
     .birthday-cake {
-        width: 100%;
+        width: 60%;
     }
 
     .cake-flame {
