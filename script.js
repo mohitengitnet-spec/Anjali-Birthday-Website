@@ -857,19 +857,19 @@ function moveLastBalloon(balloon) {
 
     const maxX = Math.max(
         0,
-        area.clientWidth - balloon.offsetWidth - 10
+        area.clientWidth - balloon.offsetWidth
     );
 
     const maxY = Math.max(
         0,
-        area.clientHeight - balloon.offsetHeight - 10
+        area.clientHeight - balloon.offsetHeight
     );
 
-    const randomX = Math.random() * maxX;
-    const randomY = Math.random() * maxY;
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
 
-    balloon.style.left = randomX + "px";
-    balloon.style.top = randomY + "px";
+    balloon.style.left = x + "px";
+    balloon.style.top = y + "px";
 }
 
 
