@@ -1666,3 +1666,94 @@ body::before {
     cursor: not-allowed;
     pointer-events: auto;
 }
+/* =====================================
+   ANJALI'S ANIMATED BIRTHDAY CAKE
+===================================== */
+
+.birthday-cake {
+    position: relative;
+
+    width: min(100%, 550px);
+    margin: 40px auto 20px;
+}
+
+.cake-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Animated flames */
+
+.cake-flame {
+    position: absolute;
+
+    background: transparent;
+    border: none;
+
+    padding: 0;
+    margin: 0;
+
+    font-size: clamp(25px, 5vw, 45px);
+
+    cursor: pointer;
+
+    transform-origin: center bottom;
+
+    animation: candleFlicker 0.6s ease-in-out infinite alternate;
+}
+
+/* Position flames above number candles */
+
+.flame-one {
+    top: 6%;
+    left: 36%;
+}
+
+.flame-two {
+    top: 6%;
+    left: 59%;
+}
+
+/* Flickering animation */
+
+@keyframes candleFlicker {
+
+    from {
+        transform: scale(0.9) rotate(-5deg);
+        filter: drop-shadow(0 0 8px orange);
+    }
+
+    to {
+        transform: scale(1.1) rotate(5deg);
+        filter: drop-shadow(0 0 18px gold);
+    }
+}
+
+/* Flame disappears */
+
+.cake-flame.blown {
+    animation: flameDisappear 0.5s ease forwards;
+    pointer-events: none;
+}
+
+@keyframes flameDisappear {
+
+    to {
+        opacity: 0;
+        transform: translateY(-20px) scale(0);
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .birthday-cake {
+        width: 100%;
+    }
+
+    .cake-flame {
+        font-size: 28px;
+    }
+}
