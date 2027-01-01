@@ -1591,3 +1591,59 @@ body::before {
         transform: rotate(360deg);
     }
 }
+/* Larger balloons on Balloon Game */
+
+#balloonScreen #balloonArea .pop-balloon {
+    width: 300px;
+    height: 450px;
+}
+
+/* Mobile balloon size */
+
+@media (max-width: 600px) {
+
+    #balloonScreen #balloonArea .pop-balloon {
+        width: 190px;
+        height: 285px;
+    }
+
+}
+   /* =====================================
+   BALLOON GAME PHOTO BACKGROUND
+===================================== */
+
+#balloonScreen {
+    isolation: isolate;
+    background: #f8c9dd;
+}
+
+/* Blurred pink background image */
+
+#balloonScreen::before {
+    content: "";
+
+    position: absolute;
+    inset: -25px;
+
+    background:
+        linear-gradient(
+            rgba(255, 170, 200, 0.55),
+            rgba(255, 190, 215, 0.65)
+        ),
+        url("backgrown_bg-2000kb.jpg") center center / cover no-repeat;
+
+    filter: blur(12px);
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Keep balloons and text above background */
+
+#balloonArea {
+    z-index: 1;
+}
+
+#balloonScreen .balloon-card {
+    z-index: 2;
+}
