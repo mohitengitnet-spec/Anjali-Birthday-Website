@@ -1620,3 +1620,128 @@ body::before {
 #balloonScreen #balloonCounter {
     text-shadow: 0 2px 8px rgba(255, 255, 255, 0.8);
 }
+/* =====================================
+   FULL-SCREEN BALLOON GAME FIX
+===================================== */
+
+#balloonScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9500;
+
+    overflow: hidden;
+    background: #ffd6e5;
+}
+
+/* Remove the white card completely */
+
+#balloonScreen .balloon-card {
+    position: relative;
+
+    width: 100%;
+    max-width: none;
+
+    padding: 25px 15px;
+
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Full-screen balloon movement area */
+
+#balloonScreen #balloonArea {
+    position: absolute !important;
+
+    inset: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+
+    overflow: hidden;
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Balloons */
+
+#balloonScreen .pop-balloon {
+    position: absolute;
+
+    width: 95px;
+    height: 145px;
+
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+
+    pointer-events: auto;
+    cursor: pointer;
+
+    transition:
+        left 2.5s ease-in-out,
+        top 2.5s ease-in-out;
+}
+
+/* Balloon image */
+
+#balloonScreen .pop-balloon img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    pointer-events: none;
+
+    animation: balloonRotate 4s ease-in-out infinite alternate;
+}
+
+/* Gentle rotation */
+
+@keyframes balloonRotate {
+    from {
+        transform: rotate(-10deg);
+    }
+
+    to {
+        transform: rotate(10deg);
+    }
+}
+
+/* Keep text visible */
+
+#balloonScreen .balloon-card h2,
+#balloonScreen .balloon-message,
+#balloonScreen #balloonCounter {
+    text-shadow: 0 2px 8px rgba(255, 255, 255, 0.9);
+}
+
+/* Allow Continue button to work */
+
+#balloonScreen #balloonResult,
+#balloonScreen #balloonResult button {
+    pointer-events: auto;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    #balloonScreen .pop-balloon {
+        width: 70px;
+        height: 110px;
+    }
+}
