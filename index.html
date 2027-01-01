@@ -336,13 +336,39 @@
         </div>
 <!-- Balloon Pop Challenge -->
 
-<div class="balloon-screen" id="balloonScreen" hidden>
+<!-- Balloon Pop Challenge -->
 
+<div class="balloon-screen" id="balloonScreen">
+
+    <!-- Balloons float across the entire screen -->
+    <div class="balloon-area" id="balloonArea">
+
+        <button class="pop-balloon" type="button">
+            <img src="baloon1.png" alt="Balloon 1">
+        </button>
+
+        <button class="pop-balloon" type="button">
+            <img src="baloon2.png" alt="Balloon 2">
+        </button>
+
+        <button class="pop-balloon" type="button">
+            <img src="baloon3.png" alt="Balloon 3">
+        </button>
+
+        <button class="pop-balloon" type="button">
+            <img src="baloon4.png" alt="Balloon 4">
+        </button>
+
+        <button class="pop-balloon" type="button">
+            <img src="baloon5.png" alt="Balloon 5">
+        </button>
+
+    </div>
+
+    <!-- Only text remains here -->
     <div class="balloon-card">
 
-        <p class="subtitle">
-            A LITTLE BIRTHDAY CHALLENGE 🎈
-        </p>
+        <p class="subtitle">A LITTLE BIRTHDAY CHALLENGE 🎈</p>
 
         <h2>Pop the Birthday Balloons! 🎉</h2>
 
@@ -354,39 +380,13 @@
             Balloons Popped: 0 / 5
         </p>
 
-        <div class="balloon-area" id="balloonArea">
-
-            <button class="pop-balloon" type="button">
-    <img src="baloon1.png" alt="Rose gold balloon">
-</button>
-            <button class="pop-balloon" type="button">
-    <img src="baloon2.png" alt="Pink balloon">
-</button>
-           
-            <button class="pop-balloon" type="button">
-    <img src="baloon3.png" alt="Rose gold balloon">
-</button>
-            <button class="pop-balloon" type="button">
-    <img src="baloon4.png" alt="Pink balloon">
-</button>
-            <button class="pop-balloon" type="button">
-    <img src="baloon5.png" alt="Pink balloon">
-</button>
-
-        </div>
-
         <div id="balloonResult" hidden>
 
             <h2>Good Efforts, Anjali! 😂🎈</h2>
 
-            <p>
-                That last balloon is just as stubborn as you! 🤭❤️
-            </p>
+            <p>That last balloon is just as stubborn as you! 🤭❤️</p>
 
-            <button
-                type="button"
-                onclick="continueFromBalloons()"
-            >
+            <button type="button" onclick="continueFromBalloons()">
                 Good Efforts, Let's Move Ahead! 💖
             </button>
 
