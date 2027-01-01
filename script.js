@@ -742,7 +742,7 @@ function playBalloonPop() {
         filter.frequency.value = 450;
 
         const volume = audio.createGain();
-        volume.gain.value = 0.35;
+        volume.gain.value = 1.0;
 
         source.connect(filter);
         filter.connect(volume);
