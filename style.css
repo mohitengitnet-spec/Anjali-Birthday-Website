@@ -1688,7 +1688,7 @@ body::before {
 .birthday-cake {
     position: relative;
 
-    width: min(100%, 550px);
+    width: min(70%, 385px);
     margin: 40px auto 20px;
 }
 
@@ -1747,7 +1747,7 @@ body::before {
 @media (max-width: 600px) {
 
     .birthday-cake {
-        width: 60%;
+        width: 42%;
     }
 
     .cake-flame {
