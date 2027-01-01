@@ -1464,8 +1464,8 @@ body::before {
     pointer-events: auto;
 
     transition:
-        left 2.5s ease-in-out,
-        top 2.5s ease-in-out;
+    left 5s linear,
+    top 5s linear;
 }
 
 /* Balloon images */
@@ -1479,7 +1479,7 @@ body::before {
     object-fit: contain;
     pointer-events: none;
 
-    animation: balloonRotate 4s ease-in-out infinite alternate;
+    animation: balloonSpin 8s linear infinite;
 }
 
 /* Gentle rotation */
@@ -1557,5 +1557,17 @@ body::before {
     #balloonScreen .balloon-card {
         top: 10px;
         padding: 10px;
+    }
+}
+/* Full 360-degree balloon rotation */
+
+@keyframes balloonSpin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
     }
 }
