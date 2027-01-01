@@ -446,20 +446,47 @@ function openBirthdayWebsite() {
 }
 /* Birthday Date Game */
 
+/* Keep Yes button inside visible screen */
+
+let yesMoving = false;
+
 function moveYesButton() {
+
+    if (yesMoving) return;
+
+    yesMoving = true;
 
     const button = document.getElementById("yesButton");
 
+    // Measure button before moving
+    const rect = button.getBoundingClientRect();
+
+    const padding = 20;
+
+    const maxX = Math.max(
+        padding,
+        window.innerWidth - rect.width - padding
+    );
+
+    const maxY = Math.max(
+        padding,
+        window.innerHeight - rect.height - padding
+    );
+
+    // Generate safe screen coordinates
+    const x = padding + Math.random() * (maxX - padding);
+    const y = padding + Math.random() * (maxY - padding);
+
+    // Move button
     button.classList.add("running");
-
-    const maxX = window.innerWidth - button.offsetWidth - 20;
-    const maxY = window.innerHeight - button.offsetHeight - 20;
-
-    const x = Math.random() * Math.max(0, maxX);
-    const y = Math.random() * Math.max(0, maxY);
 
     button.style.left = x + "px";
     button.style.top = y + "px";
+
+    // Prevent repeated rapid movement
+    setTimeout(() => {
+        yesMoving = false;
+    }, 200);
 }
 
 
