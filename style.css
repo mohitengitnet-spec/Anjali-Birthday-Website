@@ -1745,3 +1745,77 @@ body::before {
         height: 110px;
     }
 }
+/* =====================================
+   REMOVE BALLOON BOX COMPLETELY
+===================================== */
+
+/* Full-screen balloon page */
+
+#balloonScreen {
+    position: fixed !important;
+    inset: 0 !important;
+
+    width: 100vw !important;
+    height: 100dvh !important;
+
+    overflow: hidden !important;
+}
+
+/* Remove large white card */
+
+#balloonScreen .balloon-card {
+    position: relative !important;
+
+    width: 100% !important;
+    max-width: none !important;
+
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+
+    padding: 25px 15px !important;
+}
+
+/* Remove dashed balloon playground */
+
+#balloonScreen #balloonArea {
+    position: fixed !important;
+    inset: 0 !important;
+
+    width: 100vw !important;
+    height: 100dvh !important;
+
+    border: none !important;
+    outline: none !important;
+    border-radius: 0 !important;
+
+    background: transparent !important;
+    box-shadow: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    overflow: hidden !important;
+
+    pointer-events: none;
+}
+
+/* Keep balloons clickable */
+
+#balloonScreen .pop-balloon {
+    pointer-events: auto !important;
+    cursor: pointer;
+}
+
+/* Keep heading visible */
+
+#balloonScreen .balloon-card {
+    z-index: 2;
+    pointer-events: none;
+}
+
+#balloonScreen #balloonResult,
+#balloonScreen #balloonResult button {
+    pointer-events: auto;
+}
