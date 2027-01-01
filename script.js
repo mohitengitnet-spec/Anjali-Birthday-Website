@@ -702,7 +702,7 @@ moveAllBalloons();
 
 balloonMoveInterval = setInterval(() => {
     moveAllBalloons();
-}, 5000);
+}, 9000);
 }
 
 
@@ -885,7 +885,7 @@ function continueFromBalloons() {
 
     showGallery();
 }
-/* Make balloons fly across the entire screen */
+/* Independent balloon movement */
 
 function moveAllBalloons() {
 
@@ -895,7 +895,7 @@ function moveAllBalloons() {
         "#balloonArea .pop-balloon"
     );
 
-    balloons.forEach(balloon => {
+    balloons.forEach((balloon, index) => {
 
         if (
             balloon.classList.contains("burst") ||
@@ -915,27 +915,31 @@ function moveAllBalloons() {
             area.clientHeight - balloon.offsetHeight
         );
 
-        // Move to a distant position
-        const currentX = parseFloat(balloon.style.left) || 0;
-        const currentY = parseFloat(balloon.style.top) || 0;
+        // Different destination for each balloon
+        const positions = [
+            [0.85, 0.15], // Balloon 1: upper right
+            [0.15, 0.85], // Balloon 2: lower left
+            [0.75, 0.75], // Balloon 3: lower right
+            [0.20, 0.20], // Balloon 4: upper left
+            [0.50, 0.50]  // Balloon 5: center
+        ];
 
-        let newX;
-        let newY;
+        // Add random variation
+        const variationX = (Math.random() - 0.5) * 0.3;
+        const variationY = (Math.random() - 0.5) * 0.3;
 
-        // Move toward the opposite side of the screen
-        if (currentX < maxX / 2) {
-            newX = maxX * (0.65 + Math.random() * 0.35);
-        } else {
-            newX = maxX * Math.random() * 0.35;
-        }
+        const targetX = Math.max(
+            0,
+            Math.min(1, positions[index][0] + variationX)
+        );
 
-        if (currentY < maxY / 2) {
-            newY = maxY * (0.55 + Math.random() * 0.45);
-        } else {
-            newY = maxY * Math.random() * 0.45;
-        }
+        const targetY = Math.max(
+            0,
+            Math.min(1, positions[index][1] + variationY)
+        );
 
-        balloon.style.left = newX + "px";
-        balloon.style.top = newY + "px";
+        balloon.style.left = targetX * maxX + "px";
+        balloon.style.top = targetY * maxY + "px";
     });
 }
+
