@@ -632,7 +632,7 @@ function toggleBirthdayMusic() {
 /* =====================================
    BALLOON POP CHALLENGE
 ===================================== */
-
+let balloonMoveInterval = null;
 let balloonsPopped = 0;
 let balloonTimer = null;
 let balloonAudioContext = null;
@@ -694,6 +694,15 @@ document.getElementById("birthdayWebsite").style.display = "block";
             popBalloon(balloon);
         };
     });
+    // Start moving balloons across the screen
+
+clearInterval(balloonMoveInterval);
+
+moveAllBalloons();
+
+balloonMoveInterval = setInterval(() => {
+    moveAllBalloons();
+}, 2600);
 }
 
 
@@ -801,6 +810,7 @@ function activateLastBalloon() {
     if (!remaining) return;
 
     remaining.classList.add("last-balloon");
+    clearInterval(balloonMoveInterval);
 
     remaining.onclick = function(event) {
         event.preventDefault();
@@ -868,9 +878,46 @@ function moveLastBalloon(balloon) {
 function continueFromBalloons() {
 
     clearTimeout(balloonTimer);
+    clearInterval(balloonMoveInterval);
 
     document.getElementById("balloonScreen")
         .style.display = "none";
 
     showGallery();
+}
+/* Move balloons freely across the screen */
+
+function moveAllBalloons() {
+
+ *  const area = document.getElement*yId("balloonArea");
+
+    const bal*oons =
+        document.querySelec*orAll("#balloonArea .pop-balloon")*
+
+    balloons.forEach(balloon => *
+
+        // Don't move popped bal*oons
+        if (
+            ball*on.classList.contains("burst") ||
+*           balloon.style.display =*= "none"
+        ) {
+            r*turn;
+        }
+
+        const maxX = Math.max(
+            0,
+            area.clientWidth - balloon.offsetWidth - 20
+        );
+
+        const maxY = Math.max(
+            0,
+            area.clientHeight - balloon.offsetHeight - 20
+        );
+
+        balloon.style.left =
+            Math.random() * maxX + "px";
+
+        balloon.style.top =
+            Math.random() * maxY + "px";
+    });
 }
