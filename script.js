@@ -849,9 +849,15 @@ function activateLastBalloon() {
 
 /* Make last balloon run away */
 
+let lastBalloonMoving = false;
+
 function moveLastBalloon(balloon) {
 
-    if (balloonGameFinished) return;
+    if (balloonGameFinished || lastBalloonMoving) {
+        return;
+    }
+
+    lastBalloonMoving = true;
 
     const area = document.getElementById("balloonArea");
 
@@ -870,20 +876,11 @@ function moveLastBalloon(balloon) {
 
     balloon.style.left = x + "px";
     balloon.style.top = y + "px";
-}
 
-
-/* Continue to Memories Gallery */
-
-function continueFromBalloons() {
-
-    clearTimeout(balloonTimer);
-    clearInterval(balloonMoveInterval);
-
-    document.getElementById("balloonScreen")
-        .style.display = "none";
-
-    showGallery();
+    // Prevent continuous rapid movement
+    setTimeout(() => {
+        lastBalloonMoving = false;
+    }, 300);
 }
 /* Independent balloon movement */
 
@@ -942,4 +939,38 @@ function moveAllBalloons() {
         balloon.style.top = targetY * maxY + "px";
     });
 }
+/* Detect cursor approaching the final balloon */
 
+document.addEventListener("pointermove", function(event) {
+
+    // Only check while Balloon Game is visible
+    const balloonScreen = document.getElementById("balloonScreen");
+
+    if (balloonScreen.style.display === "none") {
+        return;
+    }
+
+    if (balloonGameFinished) return;
+
+    const balloon = document.querySelector(
+        "#balloonArea .pop-balloon.last-balloon"
+    );
+
+    if (!balloon) return;
+
+    const rect = balloon.getBoundingClientRect();
+
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+
+    const distance = Math.hypot(
+        event.clientX - centerX,
+        event.clientY - centerY
+    );
+
+    // Escape when cursor approaches
+    if (distance < 180) {
+        moveLastBalloon(balloon);
+    }
+
+});
