@@ -1589,8 +1589,8 @@ body::before {
 /* Larger balloons on Balloon Game */
 
 #balloonScreen #balloonArea .pop-balloon {
-    width: 500px;
-    height: 650px;
+    width: 300px;
+    height: 450px;
 }
 
 /* Mobile balloon size */
