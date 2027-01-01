@@ -1043,27 +1043,42 @@ button[hidden] {
     min-height: 70px;
 }
 
+/* Yes button stays visible */
+
 #yesButton {
     position: relative;
     left: auto;
     top: auto;
+
     background: #e783a7;
-    z-index: 2;
-    transition: left 0.12s ease, top 0.12s ease;
+
+    z-index: 5;
+    margin: 0;
+
+    transition: none;
 }
 
 #yesButton.running {
     position: fixed;
+
+    left: 20px;
+    top: 20px;
+
     z-index: 9000;
+
     margin: 0;
+    transition: none;
 }
+
+/* No button remains clickable */
 
 #noButton {
     position: relative;
+    z-index: 6;
+
     background: #b34470;
-    z-index: 3;
-    cursor: pointer;
     pointer-events: auto;
+    cursor: pointer;
 }
 
 .date-buttons {
@@ -1737,5 +1752,164 @@ body::before {
 
     .cake-flame {
         font-size: 28px;
+    }
+}
+/* =====================================
+   CAKE CUTTING ANIMATION FIX
+===================================== */
+
+/* Cake container */
+
+.birthday-cake {
+    position: relative;
+    width: min(100%, 550px);
+    margin: 40px auto 20px;
+    overflow: visible;
+}
+
+/* Cake image */
+
+.cake-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Knife initially hidden */
+
+.cake-knife {
+    position: absolute;
+    top: 30%;
+    left: -15%;
+
+    font-size: 65px;
+    opacity: 0;
+
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Knife moves across cake */
+
+.birthday-cake.cutting .cake-knife {
+    animation: knifeCut 2.2s ease-in-out forwards;
+}
+
+@keyframes knifeCut {
+
+    0% {
+        left: -15%;
+        top: 30%;
+        opacity: 0;
+        transform: rotate(-35deg);
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    50% {
+        left: 40%;
+        top: 50%;
+        transform: rotate(10deg);
+    }
+
+    80% {
+        left: 65%;
+        top: 65%;
+        opacity: 1;
+    }
+
+    100% {
+        left: 85%;
+        top: 70%;
+        opacity: 0;
+        transform: rotate(25deg);
+    }
+}
+
+/* Sparkles */
+
+.cake-sparkles {
+    position: absolute;
+    top: 55%;
+    left: 35%;
+
+    font-size: 35px;
+    opacity: 0;
+
+    pointer-events: none;
+    z-index: 11;
+}
+
+.birthday-cake.cutting .cake-sparkles {
+    animation: cakeSparkle 1.5s ease 0.5s forwards;
+}
+
+@keyframes cakeSparkle {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(2);
+    }
+}
+
+/* Gentle cake shake */
+
+.birthday-cake.cutting {
+    animation: cakeCutShake 0.6s ease;
+}
+
+@keyframes cakeCutShake {
+
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+
+    75% {
+        transform: translateX(-3px);
+    }
+}
+
+/* Cake slice */
+
+#cakeSlice {
+    font-size: 75px;
+    margin: 25px auto;
+    animation: cakeSliceAppear 1s ease forwards;
+}
+
+#cakeSlice[hidden] {
+    display: none;
+}
+
+@keyframes cakeSliceAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
     }
 }
