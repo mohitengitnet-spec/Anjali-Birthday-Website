@@ -301,7 +301,7 @@
                 Close your eyes and make a beautiful wish.
             </p>
 
-           <!-- Animated Birthday Cake -->
+          <!-- Birthday Cake with Built-in Flames -->
 
 <div class="birthday-cake" id="birthdayCake">
 
@@ -311,28 +311,17 @@
         class="cake-image"
     >
 
-    <!-- Flame on number 2 -->
+</div>
+            <button
+    id="cutCakeButton"
+    type="button"
+    onclick="cutBirthdayCake()"
+>
+    🔪 Cut Your Birthday Cake!
+</button>
 
-    <button
-        class="cake-flame flame-one"
-        type="button"
-        onclick="blowNewCandle(this)"
-        aria-label="Blow out first candle"
-    >
-        <img src="flame1.png" alt="">
-    </button>
-
-    <!-- Flame on number 3 -->
-
-    <button
-        class="cake-flame flame-two"
-        type="button"
-        onclick="blowNewCandle(this)"
-        aria-label="Blow out second candle"
-    >
-        <img src="flame2.png" alt="">
-    </button>
-
+<div id="cakeSlice" hidden>
+    🍰
 </div>
 
             <p id="cakeResult"></p>
