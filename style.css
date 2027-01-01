@@ -1891,9 +1891,23 @@ body::before {
 
 /* Cake slice */
 
+/* Cake slice on right side of screen */
+
 #cakeSlice {
-    font-size: 75px;
-    margin: 25px auto;
+    position: fixed;
+
+    right: 8%;
+    top: 50%;
+
+    width: 96px;
+    height: 96px;
+
+    font-size: 96px;
+    line-height: 1;
+
+    margin: 0;
+    z-index: 100;
+
     animation: cakeSliceAppear 1s ease forwards;
 }
 
@@ -1912,4 +1926,16 @@ body::before {
         opacity: 1;
         transform: translateY(0) scale(1);
     }
+}
+@media (max-width: 600px) {
+
+    #cakeSlice {
+        right: 5%;
+        top: 55%;
+
+        width: 70px;
+        height: 70px;
+        font-size: 70px;
+    }
+
 }
