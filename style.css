@@ -1590,3 +1590,33 @@ body::before {
  *      height: 110px;
     }
 }
+/* Remove white card ONLY from Balloon Game */
+
+#balloonScreen .balloon-card {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+
+    width: 100%;
+    max-width: none;
+
+    padding: 20px;
+}
+
+/* Remove balloon playground border */
+
+#balloonScreen .balloon-area {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Keep heading and text visible */
+
+#balloonScreen .balloon-card h2,
+#balloonScreen .balloon-message,
+#balloonScreen #balloonCounter {
+    text-shadow: 0 2px 8px rgba(255, 255, 255, 0.8);
+}
