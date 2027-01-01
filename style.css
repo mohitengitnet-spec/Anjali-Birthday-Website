@@ -1451,8 +1451,8 @@ body::before {
 #balloonArea .pop-balloon {
     position: absolute;
 
-    width: 120px;
-    height: 180px;
+    width: 240px;
+    height: 360px;
 
     padding: 0;
     margin: 0;
@@ -1463,9 +1463,9 @@ body::before {
     cursor: pointer;
     pointer-events: auto;
 
-    transition:
-    left 5s linear,
-    top 5s linear;
+  transition:
+    left 9s ease-in-out,
+    top 9s ease-in-out;
 }
 
 /* Balloon images */
@@ -1480,6 +1480,26 @@ body::before {
     pointer-events: none;
 
     animation: balloonSpin 8s linear infinite;
+   #balloonArea .pop-balloon:nth-child(1) img {
+    animation-duration: 7s;
+}
+
+#balloonArea .pop-balloon:nth-child(2) img {
+    animation-duration: 9s;
+    animation-direction: reverse;
+}
+
+#balloonArea .pop-balloon:nth-child(3) img {
+    animation-duration: 11s;
+}
+
+#balloonArea .pop-balloon:nth-child(4) img {
+    animation-duration: 8s;
+    animation-direction: reverse;
+}
+
+#balloonArea .pop-balloon:nth-child(5) img {
+    animation-duration: 10s;
 }
 
 /* Gentle rotation */
@@ -1550,8 +1570,8 @@ body::before {
 @media (max-width: 600px) {
 
     #balloonArea .pop-balloon {
-        width: 85px;
-        height: 130px;
+        width: 170px;
+        height: 260px;
     }
 
     #balloonScreen .balloon-card {
