@@ -103,7 +103,7 @@ button[hidden] {
     font-size: 20px;
     pointer-events: none;
     animation: floatHeart 6s linear forwards;
-    z-index: 10;
+    z-index: 9600;
 }
 
 @keyframes floatHeart {
@@ -1356,17 +1356,17 @@ body::before {
    BALLOON POP CHALLENGE
 ===================================== */
 
+/* Full-screen balloon page */
+
 #balloonScreen {
     display: none;
     position: fixed;
     inset: 0;
-    z-index: 8500;
+    width: 100%;
+    height: 100dvh;
 
-    justify-content: center;
-    align-items: center;
-
-    padding: 20px;
-    overflow-y: auto;
+    z-index: 9500;
+    overflow: hidden;
 
     background: linear-gradient(
         135deg,
@@ -1376,298 +1376,69 @@ body::before {
     );
 }
 
-.balloon-card {
+/* Hide balloon screen until cake is completed */
+
+#balloonScreen[hidden] {
+    display: none !important;
+}
+
+/* Remove white card */
+
+#balloonScreen .balloon-card {
+    position: absolute;
+    top: 20px;
+    left: 0;
+
     width: 100%;
-    max-width: 750px;
+    max-width: none;
 
-    padding: 30px 20px;
-    margin: auto;
+    padding: 15px 20px;
 
-    background: rgba(255, 240, 247, 0.8);
-
-    border: 2px solid white;
-    border-radius: 30px;
-
-    box-shadow: 0 20px 50px #b3447033;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
 
     text-align: center;
+    z-index: 2;
+
+    pointer-events: none;
 }
+
+/* Heading */
 
 .balloon-card h2 {
     color: #b34470;
     font-size: clamp(24px, 5vw, 36px);
-    margin-bottom: 20px;
+    margin-bottom: 15px;
 }
 
 .balloon-message {
     color: #76505f;
     font-size: 17px;
-    line-height: 1.7;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
 }
 
 #balloonCounter {
     color: #b34470;
     font-weight: bold;
-    margin-bottom: 20px;
 }
 
-/* Balloon playground */
+/* Full-screen balloon playground */
 
-.balloon-area {
-    position: relative;
-
-    width: 100%;
-    height: 380px;
-
-    overflow: hidden;
-
-    background: rgba(255, 255, 255, 0.25);
-
-    border: 2px dashed #e783a7;
-    border-radius: 25px;
-}
-
-/* Floating balloons */
-
-.pop-balloon {
+#balloonArea {
     position: absolute;
-
-    width: 65px;
-    height: 85px;
-
-    margin: 0;
-    padding: 0;
-
-    border: none;
-    background: transparent;
-
-    font-size: 55px;
-    cursor: pointer;
-
-    transform-origin: center bottom;
-
-    animation: balloonFloat 2.5s ease-in-out infinite;
-}
-/* Different balloon colors */
-
-@keyframes balloonFloat {
-    0%, 100% {
-        translate: 0 0;
-    }
-
-    50% {
-        translate: 0 -15px;
-    }
-}
-
-/* Balloon bursting */
-
-.pop-balloon.burst {
-    pointer-events: none;
-    animation: balloonBurst 0.3s ease forwards;
-}
-
-@keyframes balloonBurst {
-    0% {
-        transform: scale(1);
-        opacity: 1;
-    }
-
-    60% {
-        transform: scale(1.5);
-        opacity: 0.8;
-    }
-
-    100% {
-        transform: scale(0);
-        opacity: 0;
-    }
-}
-
-/* Final balloon */
-
-.pop-balloon.last-balloon {
-    cursor: not-allowed;
-    transition: left 0.15s ease, top 0.15s ease;
-}
-
-/* Final message */
-
-#balloonResult {
-    margin-top: 25px;
-    animation: cakeAppear 0.8s ease;
-}
-
-#balloonResult[hidden] {
-    display: none;
-}
-
-#balloonResult p {
-    color: #76505f;
-    margin-bottom: 20px;
-    font-size: 18px;
-}
-
-/* Mobile */
-
-@media (max-width: 600px) {
-
-    .balloon-card {
-        padding: 25px 12px;
-    }
-
-    .balloon-area {
-        height: 320px;
-    }
-
-    .pop-balloon {
-        width: 52px;
-        height: 70px;
-        font-size: 45px;
-    }
-}
-/* Balloon Game visibility fix */
-
-#balloonScreen {
-    position: fixed;
     inset: 0;
-    z-index: 9500;
-}
 
-#balloonScreen[hidden] {
-    display: none !important;
-}
-/* Full-screen balloon images */
-
-.balloon-area {
-    position: *ixed;
-    inset: 0;
-    width: 100*;
-    height: 100dvh;
-    border: *one;
-    background: transparent;
-*   overflow: hidden;
-    z-index: *;
-    pointer-events: none;
-}
-
-.po*-balloon {
-    position: absolute;*    width: 95px;
-    height: 145px*
-    padding: 0;
-    margin: 0;
-  * border: none;
-    background: tra*sparent;
-    cursor: pointer;
-    *ointer-events: auto;
-    transitio*: left 0.8s ease, top 0.8s ease;
-}*
-.pop-balloon img {
-    width: 100*;
+    width: 100%;
     height: 100%;
-    object-fit* contain;
-    pointer-events: none*
-}
 
-.pop-balloon:hover {
-    backg*ound: transparent;
-}
+    margin: 0;
+    padding: 0;
 
-.balloon-car* {
-    position: relative;
-    z-i*dex: 2;
-    pointer-events: none;
-*
-
-.balloon-card button,
-#balloonRe*ult {
-    pointer-events: auto;
-}
-*@media (max-width: 600px) {
-    .p*p-balloon {
-        width: 70px;
- *      height: 110px;
-    }
-}
-/* Remove white card ONLY from Balloon Game */
-
-#balloonScreen .balloon-card {
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    border-radius: 0;
-
-    width: 100%;
-    max-width: none;
-
-    padding: 20px;
-}
-
-/* Remove balloon playground border */
-
-#balloonScreen .balloon-area {
     background: transparent;
     border: none;
     border-radius: 0;
-    box-shadow: none;
-}
-
-/* Keep heading and text visible */
-
-#balloonScreen .balloon-card h2,
-#balloonScreen .balloon-message,
-#balloonScreen #balloonCounter {
-    text-shadow: 0 2px 8px rgba(255, 255, 255, 0.8);
-}
-/* =====================================
-   FULL-SCREEN BALLOON GAME FIX
-===================================== */
-
-#balloonScreen {
-    position: fixed;
-    inset: 0;
-    z-index: 9500;
-
-    overflow: hidden;
-    background: #ffd6e5;
-}
-
-/* Remove the white card completely */
-
-#balloonScreen .balloon-card {
-    position: relative;
-
-    width: 100%;
-    max-width: none;
-
-    padding: 25px 15px;
-
-    background: transparent !important;
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-
-    z-index: 2;
-    pointer-events: none;
-}
-
-/* Full-screen balloon movement area */
-
-#balloonScreen #balloonArea {
-    position: absolute !important;
-
-    inset: 0 !important;
-
-    width: 100% !important;
-    height: 100% !important;
-
-    margin: 0 !important;
-    padding: 0 !important;
-
-    border: none !important;
-    border-radius: 0 !important;
-    background: transparent !important;
 
     overflow: hidden;
 
@@ -1675,36 +1446,37 @@ body::before {
     pointer-events: none;
 }
 
-/* Balloons */
+/* Balloon buttons */
 
-#balloonScreen .pop-balloon {
+#balloonArea .pop-balloon {
     position: absolute;
 
-    width: 95px;
-    height: 145px;
+    width: 120px;
+    height: 180px;
 
-    margin: 0;
     padding: 0;
+    margin: 0;
 
     background: transparent;
     border: none;
 
-    pointer-events: auto;
     cursor: pointer;
+    pointer-events: auto;
 
     transition:
         left 2.5s ease-in-out,
         top 2.5s ease-in-out;
 }
 
-/* Balloon image */
+/* Balloon images */
 
-#balloonScreen .pop-balloon img {
+#balloonArea .pop-balloon img {
+    display: block;
+
     width: 100%;
     height: 100%;
 
     object-fit: contain;
-
     pointer-events: none;
 
     animation: balloonRotate 4s ease-in-out infinite alternate;
@@ -1714,108 +1486,76 @@ body::before {
 
 @keyframes balloonRotate {
     from {
-        transform: rotate(-10deg);
+        transform: rotate(-12deg);
     }
 
     to {
-        transform: rotate(10deg);
+        transform: rotate(12deg);
     }
 }
 
-/* Keep text visible */
+/* Balloon burst */
 
-#balloonScreen .balloon-card h2,
-#balloonScreen .balloon-message,
-#balloonScreen #balloonCounter {
-    text-shadow: 0 2px 8px rgba(255, 255, 255, 0.9);
+#balloonArea .pop-balloon.burst {
+    pointer-events: none;
+    animation: balloonBurst 0.3s ease forwards;
 }
 
-/* Allow Continue button to work */
+@keyframes balloonBurst {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
 
-#balloonScreen #balloonResult,
-#balloonScreen #balloonResult button {
+    to {
+        opacity: 0;
+        transform: scale(1.6);
+    }
+}
+
+/* Final balloon runs away */
+
+#balloonArea .pop-balloon.last-balloon {
+    cursor: not-allowed;
+
+    transition:
+        left 0.15s ease,
+        top 0.15s ease;
+}
+
+/* Final result */
+
+#balloonResult {
+    margin-top: 25px;
+    animation: cakeAppear 0.8s ease;
+
+    pointer-events: auto;
+}
+
+#balloonResult[hidden] {
+    display: none;
+}
+
+#balloonResult p {
+    color: #76505f;
+    margin-bottom: 20px;
+}
+
+#balloonResult button {
     pointer-events: auto;
 }
 
 /* Mobile */
 
 @media (max-width: 600px) {
-    #balloonScreen .pop-balloon {
-        width: 70px;
-        height: 110px;
+
+    #balloonArea .pop-balloon {
+        width: 85px;
+        height: 130px;
     }
-}
-/* =====================================
-   REMOVE BALLOON BOX COMPLETELY
-===================================== */
 
-/* Full-screen balloon page */
-
-#balloonScreen {
-    position: fixed !important;
-    inset: 0 !important;
-
-    width: 100vw !important;
-    height: 100dvh !important;
-
-    overflow: hidden !important;
-}
-
-/* Remove large white card */
-
-#balloonScreen .balloon-card {
-    position: relative !important;
-
-    width: 100% !important;
-    max-width: none !important;
-
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    border-radius: 0 !important;
-
-    padding: 25px 15px !important;
-}
-
-/* Remove dashed balloon playground */
-
-#balloonScreen #balloonArea {
-    position: fixed !important;
-    inset: 0 !important;
-
-    width: 100vw !important;
-    height: 100dvh !important;
-
-    border: none !important;
-    outline: none !important;
-    border-radius: 0 !important;
-
-    background: transparent !important;
-    box-shadow: none !important;
-
-    margin: 0 !important;
-    padding: 0 !important;
-
-    overflow: hidden !important;
-
-    pointer-events: none;
-}
-
-/* Keep balloons clickable */
-
-#balloonScreen .pop-balloon {
-    pointer-events: auto !important;
-    cursor: pointer;
-}
-
-/* Keep heading visible */
-
-#balloonScreen .balloon-card {
-    z-index: 2;
-    pointer-events: none;
-}
-
-#balloonScreen #balloonResult,
-#balloonScreen #balloonResult button {
-    pointer-events: auto;
+    #balloonScreen .balloon-card {
+        top: 10px;
+        padding: 10px;
+    }
 }
